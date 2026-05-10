@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ADITYA.KG // DATA ENGINEER ::: SYSTEM 7.K</title>
+<meta name="description" content="Aditya Kumar Gautam — Data Engineer. Industrial robotics-themed portfolio." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="robotics.css" />
+</head>
+<body>
+
+<!-- Persistent 3D scene -->
+<canvas id="rbx-canvas"></canvas>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<!-- Boot loader -->
+<div class="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-bar">
+      <span>SYSTEM 7.K // BOOT</span>
+      <b>● LIVE</b>
+    </div>
+    <div class="boot-log" id="boot-log"></div>
+    <div class="boot-progress"><i></i></div>
+  </div>
+</div>
+
+<!-- Top HUD -->
+<header class="hud-top">
+  <div class="hud-grp">
+    <span class="hud-tag"><span class="live"></span>SYS.ONLINE</span>
+    <span>NODE / PORTFOLIO.001</span>
+    <span class="sep">|</span>
+    <span>SECTION ::: <b id="hud-sec" style="color:var(--signal)">HERO</b></span>
+  </div>
+  <nav class="nav-links">
+    <a href="#hero">00 / Hero</a>
+    <a href="#about">01 / About</a>
+    <a href="#stats">02 / Telemetry</a>
+    <a href="#stack">03 / Toolkit</a>
+    <a href="#xp">04 / Service</a>
+    <a href="#work">05 / Modules</a>
+    <a href="#creds">06 / Records</a>
+    <a href="#contact">07 / Uplink</a>
+  </nav>
+  <div class="hud-grp">
+    <span>X:<b id="hud-coord-x" style="color:var(--text)">0000</b> Y:<b id="hud-coord-y" style="color:var(--text)">0000</b></span>
+    <span class="sep">|</span>
+    <span>FPS <b id="hud-fps" style="color:var(--good)">60</b></span>
+    <button class="theme-tog" id="theme-tog" aria-label="Toggle theme"><span class="ico">◐</span><span id="theme-lbl">DARK</span></button>
+  </div>
+</header>
+
+<!-- Bottom HUD -->
+<footer class="hud-bot">
+  <div class="hud-grp">
+    <span>v.7.K.0426</span>
+    <span class="sep">|</span>
+    <span>R-ARM ::: ARTICULATED 6DOF</span>
+  </div>
+  <div class="hud-grp">
+    <span class="hud-tag signal"><span class="live"></span>TX/RX</span>
+    <span>BUILD <b style="color:var(--signal)">01.04.26</b></span>
+  </div>
+</footer>
+
+<!-- Crosshair corners -->
+<div class="crosshair tl"></div>
+<div class="crosshair tr"></div>
+<div class="crosshair bl"></div>
+<div class="crosshair br"></div>
+
+<!-- ============= HERO ============= -->
+<section class="hero" id="hero" data-screen-label="00 Hero">
+  <div class="wrap">
+    <div class="hero-meta">
+      <div class="hero-id">
+        <div class="row"><span>UNIT</span><span>ADITYA.KG / 01</span></div>
+        <div class="row"><span>CLASS</span><span>DATA ENGINEER</span></div>
+        <div class="row"><span>FRAME</span><span>GCP / BIGQUERY</span></div>
+        <div class="row"><span>UPTIME</span><span>06.5 YR</span></div>
+        <div class="row"><span>STATUS</span><span style="color:var(--good)">● OPERATIONAL</span></div>
+      </div>
+      <div></div>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="ln">ADITYA</span>
+      <span class="ln alt">KUMAR</span>
+      <span class="ln">GAU<em>TAM.</em></span>
+    </h1>
+
+    <p class="hero-sub">
+      Data engineer running production-grade pipelines on Google Cloud — built to ingest,
+      transform, and serve data at enterprise scale. Reliability isn't a feature, it's the spec.
+    </p>
+
+    <div class="hero-tags">
+      <span class="signal">// 6.5+ YRS</span>
+      <span>BIGQUERY</span>
+      <span>DATAFLOW</span>
+      <span>PYTHON</span>
+      <span>SQL</span>
+      <span>ETL/ELT</span>
+      <span>CLOUD RUN</span>
+    </div>
+
+    <div class="hero-readout">
+      <div>
+        <div class="lbl">// LATENCY</div>
+        <div class="val signal">&lt; 95% SLA</div>
+      </div>
+      <div>
+        <div class="lbl">// LOCATION</div>
+        <div class="val"><span class="dot"></span>Gurugram, IN — UTC+05:30</div>
+      </div>
+      <div>
+        <div class="lbl">// AVAILABILITY</div>
+        <div class="val"><span class="dot"></span>OPEN — Q3 / Q4 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ABOUT ============= -->
+<section class="about" id="about" data-screen-label="01 About">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 / Operator Profile</span>
+      <h2>I architect data systems that <em>don't break</em> when the business grows.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>
+          For 6.5+ years I've designed and operated data platforms that ingest,
+          transform, and serve data at enterprise scale — work that lives where
+          BigQuery meets Python, and where dashboards meet deadlines.
+        </p>
+        <p>
+          Currently at Google Operations Center, I run reporting infrastructure
+          for business-critical analytics: scalable ETL on GCP, query optimization,
+          and automation frameworks that turn manual labor into reusable systems.
+          Previously at Wipro, I shipped automated SQL pipelines and resolved
+          500+ production data &amp; system issues across cross-functional teams.
+        </p>
+      </div>
+      <aside class="panel spec reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <div class="spec-h">
+          <span>// SPEC SHEET / R-001</span>
+          <span style="color:var(--signal-2)">REV.07</span>
+        </div>
+        <dl>
+          <dt>Class</dt><dd>Senior Data Engineer <span class="uplabel">// IC</span></dd>
+          <dt>Frame</dt><dd>Google Cloud Platform</dd>
+          <dt>Languages</dt><dd>SQL · Python</dd>
+          <dt>Specialty</dt><dd>ETL/ELT · Modeling · Optimization</dd>
+          <dt>Range</dt><dd>Batch &amp; Streaming · Migrations</dd>
+          <dt>Based</dt><dd>Gurugram, India</dd>
+          <dt>Open To</dt><dd>Senior IC · Platform Roles</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============= STATS / TELEMETRY ============= -->
+<section class="stats" id="stats" data-screen-label="02 Telemetry">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 / Telemetry</span>
+      <h2>Numbers from <em>shipped systems</em>, not slide decks.</h2>
+    </div>
+    <div class="stats-grid panel reveal">
+      <span class="br-bl"></span><span class="br-br"></span>
+      <div class="stat" style="--w: 60%">
+        <div class="stat-i"><span>STAT.01 / AUTOMATION</span><span class="bd">VRFY</span></div>
+        <div class="stat-num"><span data-count="30">0</span><em>%+</em></div>
+        <div class="stat-label">Reduction in manual reporting via automation</div>
+        <div class="stat-meter"><i></i></div>
+      </div>
+      <div class="stat" style="--w: 99%">
+        <div class="stat-i"><span>STAT.02 / FIDELITY</span><span class="bd">VRFY</span></div>
+        <div class="stat-num"><span data-count="99">0</span><em>%+</em></div>
+        <div class="stat-label">Accuracy in enterprise-scale data migration</div>
+        <div class="stat-meter"><i></i></div>
+      </div>
+      <div class="stat" style="--w: 95%">
+        <div class="stat-i"><span>STAT.03 / SLA</span><span class="bd">VRFY</span></div>
+        <div class="stat-num"><span data-count="95">0</span><em>%+</em></div>
+        <div class="stat-label">SLA compliance across production systems</div>
+        <div class="stat-meter"><i></i></div>
+      </div>
+      <div class="stat" style="--w: 100%">
+        <div class="stat-i"><span>STAT.04 / OPS</span><span class="bd">VRFY</span></div>
+        <div class="stat-num"><span data-count="500">0</span><em>+</em></div>
+        <div class="stat-label">Client data &amp; performance issues resolved</div>
+        <div class="stat-meter"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= STACK ============= -->
+<section class="stack" id="stack" data-screen-label="03 Toolkit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 / Operator Toolkit</span>
+      <h2>The stack I <em>reach for</em> first.</h2>
+      <p>Six modules, daily-driven. The right tool, used at the right layer of the system.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <span class="id">M.01</span>
+        <div class="ti">{ }</div>
+        <h3>Languages</h3>
+        <ul>
+          <li class="k">SQL</li><li class="k">Python</li>
+          <li>Pandas</li><li>NumPy</li><li>APIs</li><li>Automation</li>
+        </ul>
+      </div>
+      <div class="stack-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <span class="id">M.02</span>
+        <div class="ti">G</div>
+        <h3>Cloud · GCP</h3>
+        <ul>
+          <li class="k">BigQuery</li><li class="k">Cloud SQL</li>
+          <li>Dataflow</li><li>Pub/Sub</li><li>Cloud Storage</li><li>Cloud Run</li>
+        </ul>
+      </div>
+      <div class="stack-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <span class="id">M.03</span>
+        <div class="ti">⇄</div>
+        <h3>Data Engineering</h3>
+        <ul>
+          <li class="k">ETL/ELT</li><li>Modeling</li>
+          <li>Batch</li><li>Streaming</li><li>Migration</li><li>Workflow</li>
+        </ul>
+      </div>
+      <div class="stack-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <span class="id">M.04</span>
+        <div class="ti">▦</div>
+        <h3>Databases</h3>
+        <ul>
+          <li class="k">MySQL</li><li>Relational</li>
+          <li>Optimization</li><li>Indexing</li><li>Partitioning</li>
+        </ul>
+      </div>
+      <div class="stack-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <span class="id">M.05</span>
+        <div class="ti">⚙</div>
+        <h3>Tools &amp; Practice</h3>
+        <ul>
+          <li class="k">Git</li><li class="k">CI/CD</li>
+          <li>APIs</li><li>Agile</li><li>Looker / BI</li>
+        </ul>
+      </div>
+      <div class="stack-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <span class="id">M.06</span>
+        <div class="ti">✓</div>
+        <h3>Quality &amp; Ops</h3>
+        <ul>
+          <li class="k">Validation</li><li>Monitoring</li>
+          <li>Incidents</li><li>SLAs</li><li>Mentorship</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= XP / SERVICE LOG ============= -->
+<section class="xp" id="xp" data-screen-label="04 Service">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 / Service Log</span>
+      <h2>A timeline of <em>shipped work</em>.</h2>
+    </div>
+    <div class="xp-list">
+      <article class="xp-item panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <div class="xp-co">
+          <span class="ix">// LOG.02 — ACTIVE</span>
+          <span class="name">Google Operations Center</span>
+          <span class="role">Metrics &amp; Reporting Senior Associate · Data Engineer</span>
+          <span class="date">JUN 2022 — PRESENT</span>
+        </div>
+        <div class="xp-body">
+          <h3>Production data infrastructure for business-critical reporting.</h3>
+          <ul>
+            <li>Designed scalable ETL on GCP for structured + semi-structured ingestion across business systems.</li>
+            <li>Built SQL + Python automation reducing manual reporting effort by 30%+.</li>
+            <li>Tuned BigQuery / Cloud SQL via indexing, partitioning, query rewrites — cutting reporting latency.</li>
+            <li>Led Salesforce → Google Cloud migration achieving 99%+ data accuracy at scale.</li>
+            <li>Implemented validation, monitoring &amp; quality frameworks for high-integrity dashboards.</li>
+            <li>Built reusable ingestion APIs to standardize data processing across teams.</li>
+            <li>Maintained 95%+ SLA compliance while resolving high-impact production incidents.</li>
+            <li>Mentored junior engineers on SQL optimization, GCP tools &amp; automation patterns.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="xp-item panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <div class="xp-co">
+          <span class="ix">// LOG.01 — ARCHIVED</span>
+          <span class="name">Wipro</span>
+          <span class="role">Analyst · Data Analyst</span>
+          <span class="date">OCT 2019 — MAY 2022</span>
+        </div>
+        <div class="xp-body">
+          <h3>Cross-departmental reporting + automation foundations.</h3>
+          <ul>
+            <li>Built automated SQL ETL pipelines enabling cross-departmental reporting.</li>
+            <li>Improved MySQL performance via indexing, partitioning — significant runtime wins.</li>
+            <li>Developed dashboards and reporting frameworks for data-driven decisions.</li>
+            <li>Wrote automation scripts to streamline recurring data workflows.</li>
+            <li>Resolved 500+ client data &amp; system performance issues.</li>
+            <li>Translated business needs into scalable solutions with cross-functional teams.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============= WORK MODULES ============= -->
+<section class="work" id="work" data-screen-label="05 Modules">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">05 / Deployed Modules</span>
+      <h2>Three systems I'm <em>most proud</em> of.</h2>
+    </div>
+    <div class="work-grid">
+      <article class="work-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <div class="work-vis">
+          <span class="work-tag">// MIG.001</span>
+          <span class="work-id">2024</span>
+          <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff5722" stop-opacity="0.8"/><stop offset="1" stop-color="#44ccff" stop-opacity="0.6"/></linearGradient>
+            </defs>
+            <g stroke="url(#g1)" stroke-width="1" fill="none">
+              <rect x="20" y="60" width="100" height="60" rx="2"/>
+              <rect x="280" y="60" width="100" height="60" rx="2"/>
+              <path d="M120,90 L280,90" stroke-dasharray="4 4"/>
+              <path d="M120,80 L160,80 L170,90 L160,100 L120,100 Z" fill="rgba(255,87,34,0.2)"/>
+            </g>
+            <g fill="#ff5722" font-family="JetBrains Mono" font-size="9">
+              <text x="40" y="50" fill="#a0a0a8">SOURCE</text>
+              <text x="40" y="92">SALESFORCE</text>
+              <text x="296" y="50" fill="#a0a0a8">TARGET</text>
+              <text x="296" y="92">BIGQUERY</text>
+            </g>
+            <g fill="#44ccff" font-family="JetBrains Mono" font-size="8">
+              <text x="190" y="78" text-anchor="middle">99%+</text>
+              <text x="190" y="112" text-anchor="middle">VALIDATED</text>
+            </g>
+          </svg>
+        </div>
+        <div class="work-body">
+          <h3>Salesforce → Google Cloud, at 99%+ fidelity.</h3>
+          <p>Architected and led an enterprise CRM-to-warehouse migration with rigorous validation gates and reconciliation tooling.</p>
+          <div class="work-meta">
+            <span><b>Scale</b> Enterprise</span>
+            <span><b>Stack</b> BigQuery · Python</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <div class="work-vis">
+          <span class="work-tag">// AUT.002</span>
+          <span class="work-id">2023</span>
+          <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+            <g stroke="#44ccff" stroke-width="1" fill="none" opacity="0.8">
+              <rect x="40" y="50" width="60" height="32" rx="2"/>
+              <rect x="170" y="30" width="60" height="32" rx="2"/>
+              <rect x="170" y="118" width="60" height="32" rx="2"/>
+              <rect x="300" y="74" width="60" height="32" rx="2"/>
+              <path d="M100,66 L170,46" stroke-dasharray="3 3"/>
+              <path d="M100,66 L170,134" stroke-dasharray="3 3"/>
+              <path d="M230,46 L300,90" stroke-dasharray="3 3"/>
+              <path d="M230,134 L300,90" stroke-dasharray="3 3"/>
+            </g>
+            <g fill="#ff5722" font-family="JetBrains Mono" font-size="8">
+              <circle cx="70" cy="66" r="2"/>
+              <circle cx="200" cy="46" r="2"/>
+              <circle cx="200" cy="134" r="2"/>
+              <circle cx="330" cy="90" r="2"/>
+            </g>
+            <g fill="#a0a0a8" font-family="JetBrains Mono" font-size="8">
+              <text x="70" y="92" text-anchor="middle">INGEST</text>
+              <text x="200" y="22" text-anchor="middle">XFORM</text>
+              <text x="200" y="160" text-anchor="middle">VALIDATE</text>
+              <text x="330" y="120" text-anchor="middle">SERVE</text>
+            </g>
+          </svg>
+        </div>
+        <div class="work-body">
+          <h3>SQL + Python framework that cut reporting -30%.</h3>
+          <p>Reusable ingestion APIs and scheduled workflows turning recurring manual reporting into a self-serve system across business stakeholders.</p>
+          <div class="work-meta">
+            <span><b>Impact</b> -30% manual</span>
+            <span><b>Stack</b> Python · BigQuery</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <div class="work-vis">
+          <span class="work-tag">// PRF.003</span>
+          <span class="work-id">2023</span>
+          <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+            <g stroke="#44ccff" stroke-width="0.6" fill="none" opacity="0.4">
+              <line x1="20" y1="160" x2="380" y2="160"/>
+              <line x1="20" y1="20" x2="20" y2="160"/>
+              <line x1="20" y1="120" x2="380" y2="120" stroke-dasharray="2 4"/>
+              <line x1="20" y1="80" x2="380" y2="80" stroke-dasharray="2 4"/>
+              <line x1="20" y1="40" x2="380" y2="40" stroke-dasharray="2 4"/>
+            </g>
+            <g fill="#ff5722" opacity="0.7">
+              <rect x="40" y="120" width="22" height="40"/>
+              <rect x="74" y="80" width="22" height="80"/>
+              <rect x="108" y="100" width="22" height="60"/>
+              <rect x="142" y="60" width="22" height="100"/>
+              <rect x="176" y="90" width="22" height="70"/>
+              <rect x="210" y="40" width="22" height="120"/>
+              <rect x="244" y="70" width="22" height="90"/>
+              <rect x="278" y="50" width="22" height="110"/>
+              <rect x="312" y="100" width="22" height="60"/>
+              <rect x="346" y="30" width="22" height="130"/>
+            </g>
+            <g stroke="#44ccff" stroke-width="1.5" fill="none">
+              <path d="M51,140 L85,120 L119,130 L153,110 L187,125 L221,100 L255,115 L289,105 L323,130 L357,95"/>
+            </g>
+            <g fill="#a0a0a8" font-family="JetBrains Mono" font-size="8">
+              <text x="20" y="16">Q-LATENCY (ms)</text>
+              <text x="362" y="172" text-anchor="end">↓ -64%</text>
+            </g>
+          </svg>
+        </div>
+        <div class="work-body">
+          <h3>BigQuery tuning that paid back every quarter.</h3>
+          <p>Indexing, partitioning, and query-plan rewrites materially improving reporting latency and holding 95%+ SLA on production analytics surfaces.</p>
+          <div class="work-meta">
+            <span><b>Result</b> 95%+ SLA</span>
+            <span><b>Stack</b> BigQuery · Cloud SQL</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CREDS ============= -->
+<section class="creds" id="creds" data-screen-label="06 Records">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">06 / Service Records</span>
+      <h2>Certifications &amp; <em>recognition</em>.</h2>
+    </div>
+    <div class="creds-grid">
+      <div class="creds-block panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <h3>// CERTIFICATIONS</h3>
+        <div class="cred-list">
+          <div class="cred-item">
+            <span class="cred-mark">C1</span>
+            <div class="cred-name">Google Cloud Digital Leader<span>GOOGLE</span></div>
+            <div class="cred-yr">2026</div>
+          </div>
+          <div class="cred-item">
+            <span class="cred-mark">C2</span>
+            <div class="cred-name">Dual Cert · Full-Stack Data Science<span>NASSCOM &amp; JIGSAW</span></div>
+            <div class="cred-yr">2022</div>
+          </div>
+          <div class="cred-item">
+            <span class="cred-mark">C3</span>
+            <div class="cred-name">Automation Intelligence &amp; IoT<span>IIT KANPUR</span></div>
+            <div class="cred-yr">2018</div>
+          </div>
+        </div>
+      </div>
+      <div class="creds-block panel reveal">
+        <span class="br-bl"></span><span class="br-br"></span>
+        <h3>// COMMENDATIONS</h3>
+        <div class="cred-list">
+          <div class="cred-item">
+            <span class="cred-mark">A1</span>
+            <div class="cred-name">Star Award<span>GOOGLE OPERATIONS CENTER</span></div>
+            <div class="cred-yr">2024</div>
+          </div>
+          <div class="cred-item">
+            <span class="cred-mark">A2</span>
+            <div class="cred-name">Dazzle Award · Automation Excellence<span>WIPRO</span></div>
+            <div class="cred-yr">2021</div>
+          </div>
+          <div class="cred-item">
+            <span class="cred-mark">A3</span>
+            <div class="cred-name">Illuminate Employee of the Year<span>WIPRO</span></div>
+            <div class="cred-yr">2021</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= EDUCATION ============= -->
+<section class="edu" data-screen-label="06b Education">
+  <div class="wrap">
+    <div class="edu-card panel reveal">
+      <span class="br-bl"></span><span class="br-br"></span>
+      <div class="edu-mark">B.T</div>
+      <div>
+        <h3>Bachelor of Technology</h3>
+        <p>Electronics &amp; Communication Engineering</p>
+      </div>
+      <div class="edu-yr">AUG 2015 — AUG 2019</div>
+      <div class="edu-stat">CALIBRATED</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CONTACT ============= -->
+<section class="contact" id="contact" data-screen-label="07 Uplink">
+  <div class="wrap contact-inner">
+    <span class="eyebrow reveal">07 / Establish Uplink</span>
+    <h2 class="reveal">Let's build something <em>that scales.</em></h2>
+    <a class="contact-mail reveal" href="mailto:adityaec1006@gmail.com">→ adityaec1006@gmail.com</a>
+    <div class="contact-grid reveal">
+      <a href="mailto:adityaec1006@gmail.com">// EMAIL<span>adityaec1006@gmail.com</span></a>
+      <a href="tel:+919198821515">// PHONE<span>+91 91988 21515</span></a>
+      <a href="#">// LINKEDIN<span>aditya-kumar-gautam</span></a>
+    </div>
+  </div>
+  <footer>
+    <span>© 2026 ADITYA.KG // SYSTEM 7.K</span>
+    <span>RENDERED · WEBGL · v.001</span>
+  </footer>
+</section>
+
+<!-- Tweaks panel -->
+<div class="tweaks" aria-label="Tweaks"></div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="robotics-scene.js"></script>
+<script src="robotics-app.js"></script>
+</body>
+</html>
